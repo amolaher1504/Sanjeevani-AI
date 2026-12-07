@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Plant Library | Sanjeevani AI{% endblock %}
+{% block content %}
+<section class="page-banner"><span class="eyebrow">SANJEEVANI LIBRARY</span><h1 data-en="Medicinal Plant Library" data-mr="औषधी वनस्पती संग्रह">Medicinal Plant Library</h1><p data-en="Search plants by name or traditional use." data-mr="वनस्पतींचे नाव किंवा पारंपरिक उपयोगानुसार शोधा.">Search plants by name or traditional use.</p></section>
+<section class="section">
+  <div class="search-row"><input id="plantSearch" type="search" placeholder="Search plant / disease / use..." aria-label="Search plants"><span id="plantCount">{{ plants|length if plants else 0 }} plants</span></div>
+  <div class="plant-grid" id="plantGrid">
+    {% for plant in plants %}
+    <a class="plant-card" href="{{ url_for('plant_detail', plant_id=plant.plant_id) }}">
+      <div class="plant-photo">{% if plant.image_path %}<img src="{{ url_for('static', filename=plant.image_path) }}" alt="{{ plant.name_en }}">{% else %}<span>🌿</span>{% endif %}</div>
+      <div class="plant-info"><h3>{{ plant.name_en }}</h3><p class="marathi-name">{{ plant.name_mr }}</p><i>{{ plant.scientific_name }}</i><p>{{ plant.traditional_uses_en|default('Traditional uses information coming soon', true) }}</p><span class="text-link">View details →</span></div>
+    </a>
+    {% else %}
+    <div class="empty-state"><span>🌱</span><h3>Plant data will appear here</h3><p>Connect your plants.csv dataset to the Flask backend.</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('plantSearch')?.addEventListener('input', function () {
+  const term = this.value.toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('.plant-card').forEach(card => {
+    const match = card.innerText.toLowerCase().includes(term);
+    card.hidden = !match; if (match) visible++;
+  });
+  const count = document.getElementById('plantCount');
+  if (count) count.textContent = visible + ' plants';
+});
+</script>
+{% endblock %}

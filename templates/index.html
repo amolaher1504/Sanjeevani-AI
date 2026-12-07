@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sanjeevani AI | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow" data-en="MEDICINAL PLANT KNOWLEDGE" data-mr="औषधी वनस्पतींचे ज्ञान">MEDICINAL PLANT KNOWLEDGE</span>
+    <h1 data-en="Explore the healing world of plants." data-mr="औषधी वनस्पतींचे ज्ञान आता तुमच्या हातात.">Explore the healing world of plants.</h1>
+    <p data-en="Identify plants, explore their traditional uses and discover information in Marathi and English." data-mr="वनस्पती ओळखा, त्यांचे पारंपरिक उपयोग जाणून घ्या आणि मराठी व इंग्रजीमध्ये माहिती मिळवा.">Identify plants, explore their traditional uses and discover information in Marathi and English.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('plants') }}" data-en="Explore Plants →" data-mr="वनस्पती पाहा →">Explore Plants →</a>
+      <a class="btn btn-outline" href="{{ url_for('scan') }}" data-en="Scan a Plant" data-mr="वनस्पती स्कॅन करा">Scan a Plant</a>
+    </div>
+    <div class="hero-note">🌿 <span data-en="50 medicinal plants in our learning dataset" data-mr="आपल्या शैक्षणिक डेटासेटमध्ये ५० औषधी वनस्पती">50 medicinal plants in our learning dataset</span></div>
+  </div>
+  <div class="hero-art"><div class="leaf-circle">🌱</div><div class="art-label">Sanjeevani AI<br><small>Learn • Identify • Explore</small></div></div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow" data-en="WHAT YOU CAN DO" data-mr="तुम्ही काय करू शकता">WHAT YOU CAN DO</span>
+    <h2 data-en="Explore Sanjeevani AI" data-mr="संजीवनी AI ची वैशिष्ट्ये">Explore Sanjeevani AI</h2>
+  </div>
+  <div class="feature-grid">
+    <a class="feature-card" href="{{ url_for('plants') }}"><span class="feature-icon">🌿</span><h3 data-en="Plant Library" data-mr="वनस्पती संग्रह">Plant Library</h3><p data-en="Browse medicinal plants and their details." data-mr="औषधी वनस्पती आणि त्यांची माहिती पाहा.">Browse medicinal plants and their details.</p><b>Explore →</b></a>
+    <a class="feature-card" href="{{ url_for('scan') }}"><span class="feature-icon">📷</span><h3 data-en="Plant Scanner" data-mr="वनस्पती स्कॅनर">Plant Scanner</h3><p data-en="Upload a photo to identify a plant." data-mr="वनस्पती ओळखण्यासाठी फोटो अपलोड करा.">Upload a photo to identify a plant.</p><b>Try scanner →</b></a>
+    <a class="feature-card" href="{{ url_for('chatbot') }}"><span class="feature-icon">💬</span><h3 data-en="AI Assistant" data-mr="AI सहाय्यक">AI Assistant</h3><p data-en="Ask questions about plants in Marathi or English." data-mr="वनस्पतींबद्दल मराठी किंवा इंग्रजीत प्रश्न विचारा.">Ask questions about plants in Marathi or English.</p><b>Ask a question →</b></a>
+  </div>
+</section>
+
+<section class="notice"><span>⚕️</span><div><b data-en="Important health note" data-mr="महत्त्वाची आरोग्य सूचना">Important health note</b><p data-en="This website is for educational purposes. Plant information is not a substitute for medical advice or treatment. Consult a qualified healthcare professional." data-mr="ही वेबसाइट शैक्षणिक माहितीसाठी आहे. वनस्पतींची माहिती वैद्यकीय सल्ला किंवा उपचारांचा पर्याय नाही. डॉक्टरांचा सल्ला घ्या.">This website is for educational purposes. Plant information is not a substitute for medical advice or treatment. Consult a qualified healthcare professional.</p></div></section>
+{% endblock %}

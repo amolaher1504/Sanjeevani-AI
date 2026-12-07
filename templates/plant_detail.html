@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ plant.name_en }} | Sanjeevani AI{% endblock %}
+{% block content %}
+<section class="section detail-wrap">
+  <a class="back-link" href="{{ url_for('plants') }}">← Back to plants</a>
+  <div class="detail-card">
+    <div class="detail-image">{% if plant.image_path %}<img src="{{ url_for('static', filename=plant.image_path) }}" alt="{{ plant.name_en }}">{% else %}🌿{% endif %}</div>
+    <div><span class="eyebrow">PLANT PROFILE</span><h1>{{ plant.name_en }}</h1><h2 class="marathi-name">{{ plant.name_mr }}</h2><i>{{ plant.scientific_name }}</i><p>{{ plant.description_en }}</p></div>
+  </div>
+  <div class="detail-grid">
+    <article class="info-box"><h3>🌱 Traditional uses</h3><p>{{ plant.traditional_uses_en }}</p><p class="marathi-name">{{ plant.traditional_uses_mr }}</p></article>
+    <article class="info-box"><h3>🍃 Parts used</h3><p>{{ plant.parts_used_en }}</p><p class="marathi-name">{{ plant.parts_used_mr }}</p></article>
+    <article class="info-box"><h3>🫖 Traditional preparation</h3><p>{{ plant.preparation_en }}</p><p class="marathi-name">{{ plant.preparation_mr }}</p></article>
+    <article class="info-box"><h3>📍 Maharashtra distribution</h3><p>{{ plant.maharashtra_distribution_en }}</p><p class="marathi-name">{{ plant.maharashtra_distribution_mr }}</p></article>
+    <article class="info-box"><h3>⚠️ Precautions</h3><p>{{ plant.precautions_en }}</p><p class="marathi-name">{{ plant.precautions_mr }}</p></article>
+  </div>
+  <p class="small-note">Educational information only. Do not use plants to diagnose or treat a condition without professional advice.</p>
+</section>
+{% endblock %}

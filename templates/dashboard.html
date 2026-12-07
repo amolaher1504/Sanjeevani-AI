@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard | Sanjeevani AI{% endblock %}
+{% block content %}<section class="page-banner"><span class="eyebrow">MY ACCOUNT</span><h1>My Dashboard</h1><p>Welcome, {{ current_user.name if current_user.is_authenticated else 'User' }}.</p></section><section class="section"><div class="feature-grid"><div class="feature-card"><span class="feature-icon">📷</span><h3>My scans</h3><p>View your previous plant scans.</p></div><div class="feature-card"><span class="feature-icon">💚</span><h3>Saved plants</h3><p>Keep your favourite plant profiles here.</p></div><div class="feature-card"><span class="feature-icon">👤</span><h3>My profile</h3><p>Manage your account information.</p></div></div></section>{% endblock %}

@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Plant | Sanjeevani AI{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">ADMIN PANEL</span>
+    <h1>Add New Medicinal Plant</h1>
+    <p>Enter plant information in Marathi and English.</p>
+</section>
+
+<section class="section">
+    <div class="auth-card">
+
+        {% if error %}
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <h3>Basic Information</h3>
+
+            <label>English Name *</label>
+            <input type="text" name="name_en" required>
+
+            <label>Marathi Name</label>
+            <input type="text" name="name_mr">
+
+            <label>Scientific Name *</label>
+            <input type="text" name="scientific_name" required>
+
+            <label>Family</label>
+            <input type="text" name="family">
+
+            <h3>Plant Description</h3>
+
+            <label>Description (English)</label>
+            <textarea name="description_en"></textarea>
+
+            <label>Description (Marathi)</label>
+            <textarea name="description_mr"></textarea>
+
+            <h3>Medicinal Uses</h3>
+
+            <label>Traditional Uses (English)</label>
+            <textarea name="traditional_uses_en"></textarea>
+
+            <label>Traditional Uses (Marathi)</label>
+            <textarea name="traditional_uses_mr"></textarea>
+
+            <label>Parts Used (English)</label>
+            <textarea name="parts_used_en"></textarea>
+
+            <label>Parts Used (Marathi)</label>
+            <textarea name="parts_used_mr"></textarea>
+
+            <label>Preparation (English)</label>
+            <textarea name="preparation_en"></textarea>
+
+            <label>Preparation (Marathi)</label>
+            <textarea name="preparation_mr"></textarea>
+
+            <h3>Plant Location and Safety</h3>
+
+            <label>Maharashtra Distribution (English)</label>
+            <textarea name="maharashtra_distribution_en"></textarea>
+
+            <label>Maharashtra Distribution (Marathi)</label>
+            <textarea name="maharashtra_distribution_mr"></textarea>
+
+            <label>Habitat (English)</label>
+            <textarea name="habitat_en"></textarea>
+
+            <label>Habitat (Marathi)</label>
+            <textarea name="habitat_mr"></textarea>
+
+            <label>Precautions (English)</label>
+            <textarea name="precautions_en"></textarea>
+
+            <label>Precautions (Marathi)</label>
+            <textarea name="precautions_mr"></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Save Plant
+            </button>
+
+        </form>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant | Sanjeevani AI{% endblock %}
+{% block content %}
+<section class="page-banner"><span class="eyebrow">SANJEEVANI AI ASSISTANT</span><h1 data-en="Ask about medicinal plants" data-mr="औषधी वनस्पतींबद्दल विचारा">Ask about medicinal plants</h1><p data-en="Ask in Marathi or English." data-mr="मराठी किंवा इंग्रजीमध्ये प्रश्न विचारा.">Ask in Marathi or English.</p></section>
+<section class="section narrow-section">
+  <div class="chat-panel">
+    <div class="chat-heading"><span class="bot-avatar">✿</span><div><b>Sanjeevani Assistant</b><small>Plant knowledge assistant</small></div><span class="online-dot"></span></div>
+    <div class="chat-messages" id="chatMessages"><div class="bubble bot">Namaskar! Ask me about medicinal plants in Marathi or English. 🌿</div></div>
+    <form id="chatForm" class="chat-input"><input id="chatQuestion" type="text" placeholder="Type your question..." required><button class="btn btn-primary" type="submit">Send</button></form>
+    <p class="small-note">Chatbot replies need a backend AI/API connection. This frontend currently displays a demo message only.</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('chatForm')?.addEventListener('submit', function(e){
+  e.preventDefault(); const input=document.getElementById('chatQuestion'); const box=document.getElementById('chatMessages');
+  const q=input.value.trim(); if(!q) return;
+  const user=document.createElement('div'); user.className='bubble user'; user.textContent=q; box.appendChild(user);
+  const bot=document.createElement('div'); bot.className='bubble bot'; bot.textContent='Thank you! Connect the chatbot backend to receive plant-specific answers.'; box.appendChild(bot);
+  input.value=''; box.scrollTop=box.scrollHeight;
+});
+</script>{% endblock %}

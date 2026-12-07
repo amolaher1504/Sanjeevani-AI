@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Plant Scanner | Sanjeevani AI{% endblock %}
+{% block content %}
+<section class="page-banner"><span class="eyebrow">AI PLANT IDENTIFICATION</span><h1 data-en="Scan a medicinal plant" data-mr="औषधी वनस्पती स्कॅन करा">Scan a medicinal plant</h1><p data-en="Upload a clear photo of a plant leaf, flower or whole plant." data-mr="वनस्पतीचे पान, फूल किंवा संपूर्ण वनस्पतीचा स्पष्ट फोटो अपलोड करा.">Upload a clear photo of a plant leaf, flower or whole plant.</p></section>
+<section class="section narrow-section">
+  <form class="upload-box" method="POST" action="{{ url_for('scan') }}" enctype="multipart/form-data">
+    <div class="upload-icon">📷</div><h2 data-en="Choose plant image" data-mr="वनस्पतीचा फोटो निवडा">Choose plant image</h2>
+    <p data-en="JPG, JPEG or PNG · Use a clear, well-lit photo" data-mr="JPG, JPEG किंवा PNG · स्पष्ट आणि चांगल्या प्रकाशातील फोटो वापरा">JPG, JPEG or PNG · Use a clear, well-lit photo</p>
+    <input type="file" name="plant_image" id="plantImage" accept="image/png,image/jpeg" required>
+    <label class="btn btn-primary file-label" for="plantImage">Select image</label>
+    <div id="fileName" class="file-name">No image selected</div>
+    <button class="btn btn-dark" type="submit">Identify plant</button>
+    <p class="small-note">The scanner requires a trained image model connected to the backend. The interface alone does not identify plants.</p>
+  </form>
+  {% if prediction %}<div class="result-box"><h3>Prediction: {{ prediction }}</h3><p>{{ confidence }}% confidence</p></div>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script>
+document.getElementById('plantImage')?.addEventListener('change', function(){document.getElementById('fileName').textContent=this.files[0]?.name || 'No image selected';});
+</script>{% endblock %}

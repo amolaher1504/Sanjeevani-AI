@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin | Sanjeevani AI{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <span class="eyebrow">SANJEEVANI AI</span>
+    <h1>Admin Dashboard</h1>
+    <p>Manage plants, images and website information.</p>
+</section>
+
+<section class="section">
+    <div class="admin-actions">
+
+        <!-- Manage Plants -->
+        <a class="feature-card" href="{{ url_for('plants') }}">
+            <span class="feature-icon">🌿</span>
+            <h3>Manage Plants</h3>
+            <p>View all 50 medicinal plant records.</p>
+            <strong>View Plants →</strong>
+        </a>
+
+        <!-- Add Plant -->
+        <a class="feature-card" href="{{ url_for('add_plant') }}">
+    <span class="feature-icon">➕</span>
+    <h3>Add New Plant</h3>
+    <p>Add a new medicinal plant with its information.</p>
+    <strong>Add Plant →</strong>
+</a>
+
+        <!-- Image Management -->
+        <div class="feature-card">
+            <span class="feature-icon">🖼️</span>
+            <h3>Manage Images</h3>
+            <p>Upload, update and delete plant photos.</p>
+            <strong>Coming Next</strong>
+        </div>
+
+        <!-- Users -->
+        <div class="feature-card">
+            <span class="feature-icon">👥</span>
+            <h3>Users</h3>
+            <p>View registered users.</p>
+            <strong>Coming Next</strong>
+        </div>
+
+        <!-- Scan Activity -->
+        <div class="feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>Scan Activity</h3>
+            <p>Review plant scanning history.</p>
+            <strong>Coming Next</strong>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

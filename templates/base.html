@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Sanjeevani AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{{ url_for('home') }}"><span class="brand-icon">✿</span><span>Sanjeevani <b>AI</b><small>Nature • Knowledge • Wellness</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="{{ url_for('home') }}" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+    <a href="{{ url_for('plants') }}" data-en="Plants" data-mr="वनस्पती">Plants</a>
+    <a href="{{ url_for('scan') }}" data-en="Scan Plant" data-mr="वनस्पती स्कॅन">Scan Plant</a>
+    <a href="{{ url_for('chatbot') }}" data-en="AI Assistant" data-mr="AI सहाय्यक">AI Assistant</a>
+    <a href="{{ url_for('login') }}" class="nav-login" data-en="Login" data-mr="लॉगिन">Login</a>
+    <button class="lang-btn" id="languageToggle" type="button">मराठी</button>
+  </nav>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div><a class="brand footer-brand" href="{{ url_for('home') }}">✿ Sanjeevani <b>AI</b></a>
+    <p data-en="Discover medicinal plants and learn about traditional knowledge." data-mr="औषधी वनस्पती ओळखा आणि पारंपरिक ज्ञान जाणून घ्या.">Discover medicinal plants and learn about traditional knowledge.</p>
+  </div>
+  <p>© 2026 Sanjeevani AI · <span data-en="Educational information only" data-mr="फक्त शैक्षणिक माहितीसाठी">Educational information only</span></p>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
